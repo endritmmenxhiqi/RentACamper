@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Rent a Camper</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  :root {
+    --primary: #FF8040;
+    --primary-dark: #e67339;
+    --secondary: #4a6fa5;
+    --dark: #2d3748;
+    --light: #f8f9fa;
+    --gray: #718096;
+    --success: #48bb78;
+    --error: #e53e3e;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M35,65 C35,60 45,60 45,65 L45,75 C45,80 35,80 35,75 L35,65 Z" fill="%23FF8040"/><path d="M55,65 C55,60 65,60 65,65 L65,75 C65,80 55,80 55,75 L55,65 Z" fill="%23FF8040"/><rect x="25" y="50" width="50" height="20" rx="5" fill="%23FF8040"/><rect x="30" y="45" width="40" height="15" rx="5" fill="%23FF8040"/><rect x="65" y="50" width="10" height="15" fill="%23FF8040"/><path d="M30,45 L35,35 L55,35 L60,45 Z" fill="%23FF8040"/><circle cx="40" cy="70" r="5" fill="%232a2a2a"/><circle cx="60" cy="70" r="5" fill="%232a2a2a"/></svg>') no-repeat center center;
+    background-size: 300px;
+    opacity: 0.05;
+    z-index: -1;
+  }
+  .container {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 550px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .left-panel {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M35,65 C35,60 45,60 45,65 L45,75 C45,80 35,80 35,75 L35,65 Z" fill="%23ffffff10"/><path d="M55,65 C55,60 65,60 65,65 L65,75 C65,80 55,80 55,75 L55,65 Z" fill="%23ffffff10"/><rect x="25" y="50" width="50" height="20" rx="5" fill="%23ffffff10"/><rect x="30" y="45" width="40" height="15" rx="5" fill="%23ffffff10"/><rect x="65" y="50" width="10" height="15" fill="%23ffffff10"/><path d="M30,45 L35,35 L55,35 L60,45 Z" fill="%23ffffff10"/><circle cx="40" cy="70" r="5" fill="%23ffffff10"/><circle cx="60" cy="70" r="5" fill="%23ffffff10"/></svg>') no-repeat center center;
+    background-size: 300px;
+    opacity: 0.2;
+    z-index: 1;
+  }
+  .left-panel h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+  }
+  .left-panel p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 350px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+  }
+  .features {
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  .feature i {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .right-panel {
+    flex: 1;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .logo i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-right: 12px;
+  }
+  .logo h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: var(--dark);
+  }
+  .form-container h3 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    color: var(--gray);
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+  .input-group {
+    position: relative;
+    margin-bottom: 25px;
+  }
+  .input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    transition: var(--transition);
+  }
+  input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    outline: none;
+    transition: var(--transition);
+    background: #f8fafc;
+  }
+  input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 5px 15px rgba(255, 128, 64, 0.1);
+  }
+  input:focus + i {
+    color: var(--primary);
+  }
+  button {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(255, 128, 64, 0.3);
+    margin-top: 10px;
+  }
+  button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 128, 64, 0.4);
+  }
+  .forgot-password {
+    display: block;
+    text-align: right;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    transition: var(--transition);
+  }
+  .forgot-password:hover {
+    text-decoration: underline;
+  }
+  .register-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--gray);
+    font-size: 0.95rem;
+  }
+  .register-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+  .register-link a:hover {
+    text-decoration: underline;
+  }
+  #message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+  }
+  #message.show {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+  .error {
+    background: rgba(229, 62, 62, 0.1);
+    color: var(--error);
+    border: 1px solid rgba(229, 62, 62, 0.2);
+  }
+  .success {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(72, 187, 120, 0.2);
+  }
+  .social-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: var(--dark);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    border: 1px solid #e2e8f0;
+  }
+  .social-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+  }
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      max-width: 500px;
+    }
+    .left-panel {
+      padding: 30px;
+    }
+    .left-panel h1 {
+      font-size: 2.2rem;
+    }
+    .right-panel {
+      padding: 40px 30px;
+    }
+  }
+  @media (max-width: 480px) {
+    .left-panel {
+      padding: 25px;
+    }
+    .left-panel h1 {
+      font-size: 1.8rem;
+    }
+    .right-panel {
+      padding: 30px 25px;
+    }
+    .logo h2 {
+      font-size: 1.5rem;
+    }
+    .form-container h3 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h1>Find Your Adventure</h1>
+      <p>Rent the perfect camper van for your next journey. Explore nature in comfort and style with our premium fleet.</p>
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Premium camper vans for every adventure</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-check-circle"></i>
+          <span>24/7 customer support on the road</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Flexible booking and cancellation</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Competitive pricing with no hidden fees</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="right-panel">
+      <div class="logo">
+        <i class="fas fa-caravan"></i>
+        <h2>Rent a Camper</h2>
+      </div>
+      <div class="form-container">
+        <h3>Welcome Back!</h3>
+        <p class="subtitle">Sign in to continue your adventure</p>
+        <div id="message"></div>
+        <form id="loginForm">
+          <div class="input-group" id="email-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" name="email" required autocomplete="username" placeholder="Enter your email" />
+          </div>
+          <div class="input-group" id="password-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+          <button type="submit">Login</button>
+        </form>
+        <div class="social-login">
+          <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="register-link">Don't have an account? <a href="register.html">Register here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const messageDiv = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      messageDiv.textContent = '';
+      messageDiv.className = '';
+      messageDiv.classList.remove('show');
+
+      const email = form.email.value.trim();
+      const password = form.password.value.trim();
+
+      if (!email || !password) {
+        showMessage('Please enter both email and password', 'error');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showMessage(data.message || 'Login failed', 'error');
+          return;
+        }
+
+        // Login successful
+        showMessage('Login successful! Redirecting...', 'success');
+
+        // Save token and user data
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        // Redirect based on role
+        setTimeout(() => {
+          switch(data.user.role) {
+            case 'admin':
+              window.location.href = 'admin_dashboard.html';
+              break;
+            case 'moderator':
+              window.location.href = 'moderator_dashboard.html';
+              break;
+            case 'user':
+              window.location.href = 'dashboard.html';
+              break;
+            default:
+              window.location.href = 'dashboard.html'; // fallback
+          }
+        }, 1500);
+
+      } catch (error) {
+        showMessage('Server error. Please try again later.', 'error');
+        console.error(error);
+      }
+    });
+
+    function showMessage(msg, type) {
+      messageDiv.textContent = msg;
+      messageDiv.className = type + ' show';
+    }
+  </script>
+</body>
+</html>
